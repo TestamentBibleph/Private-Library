@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latin Catholic Theological Online Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lib-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<style>
+@font-face{font-family:"Pagella";src:url(fonts/Pagella-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Pagella";src:url(fonts/Pagella-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Pagella";src:url(fonts/Pagella-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"CinzelDec";src:url(fonts/CinzelDecorative-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"CinzelDec";src:url(fonts/CinzelDecorative-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"CinzelDec";src:url(fonts/CinzelDecorative-ext-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"CinzelDec";src:url(fonts/CinzelDecorative-ext-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--fhead:"CinzelDec","Cinzel Decorative",Cinzel,"Palatino Linotype",serif;--ftext:"Pagella","Book Antiqua",Palatino,"Palatino Linotype",serif;--fgr:Cardo,"Noto Serif","Palatino Linotype",serif;
+--hd:#b3121f;--hd2:#8d0c17;--yl:#ffd60a;--body:#fff;--ink:#151515;--mute:#666;--line:#e2e2e2;--accent:#b3121f;--card:#faf7f7;
+--h1:#ffe680;--h2:#b9e8c9;--h3:#f7b9be;--h4:#c4d2fb;--rs:15px;--cR:#7a6a8a;--cI:#2f6fb5;--cII:#2e8b57;--cIII:#c77d1a;--cIV:#b3121f;color-scheme:light}
+:root[data-theme=dark]{--hd:#3d1a7a;--hd2:#290f56;--body:#000;--ink:#fff;--mute:#b9aed4;--line:#2b2438;--accent:#c9a8ff;--card:#0e0a16;
+--h1:#6f5b00;--h2:#1f5c3c;--h3:#7b2b36;--h4:#39448f;--cR:#a99bc2;--cI:#6aa6ff;--cII:#5fd08d;--cIII:#f0a84a;--cIV:#ff7b86;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--body);color:var(--ink);font:16px/1.5 var(--ftext);display:grid;grid-template-rows:auto 1fr}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;padding:.5rem 1rem;background:var(--hd);color:var(--yl);border-bottom:3px solid var(--yl)}
+.brand{font:700 1.05rem/1.15 var(--fhead);letter-spacing:.05em;color:var(--yl);text-decoration:none;max-width:15rem}
+.tabs{display:flex;gap:2px;background:var(--hd2);padding:3px;border-radius:8px;flex-wrap:wrap}
+.tabs a{color:var(--yl);padding:.28rem .7rem;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:500;white-space:nowrap}
+.tabs a.on{background:var(--yl);color:var(--hd);font-weight:700}
+.search{flex:1 1 220px;display:flex;gap:.4rem;max-width:520px}
+.search input{flex:1;min-width:0;padding:.36rem .7rem;border:1px solid rgba(255,214,10,.6);border-radius:8px;background:var(--hd2);color:var(--yl)}
+.search input::placeholder{color:rgba(255,214,10,.7)}
+.btn{border:1px solid var(--yl);background:transparent;color:var(--yl);border-radius:8px;padding:.3rem .65rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover,.btn.on{background:var(--yl);color:var(--hd)}
+.btn.dk{border-color:var(--accent);color:var(--accent)}.btn.dk:hover,.btn.dk.on{background:var(--accent);color:var(--body)}
+.wrap{display:grid;grid-template-columns:270px 1fr;min-height:0}
+nav#side{overflow:auto;background:var(--hd);color:var(--yl);padding:.6rem .5rem 2rem;border-right:2px solid var(--yl)}
+nav#side h3{font:700 .78rem var(--fhead);text-transform:uppercase;letter-spacing:.08em;margin:1rem .5rem .3rem}
+nav#side a{display:block;color:var(--yl);padding:.22rem .5rem;border-radius:6px;text-decoration:none;font-size:.92rem;line-height:1.3}
+nav#side a:hover{background:rgba(255,214,10,.18)}nav#side a.on{background:var(--yl);color:var(--hd);font-weight:700}
+nav#side a.l2{padding-left:1.3rem;font-size:.86rem;opacity:.95}
+nav#side .sm{font-size:.82rem;opacity:.85;padding:.2rem .5rem}
+main{overflow:auto;background:var(--body);padding:1rem 1.4rem 6rem}
+.page{max-width:50rem;margin:0 auto}.page.wide{max-width:none}
+h1{font:700 1.45rem/1.25 var(--fhead);letter-spacing:.03em;margin:.3rem 0 .15rem;color:var(--accent)}
+h2{font:700 1.05rem/1.3 var(--fhead);letter-spacing:.03em;color:var(--accent);margin:1.4rem 0 .4rem}
+.sub{color:var(--mute);margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:3px double var(--line)}
+a{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin:1rem 0}
+.card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);display:block}
+.card:hover{border-color:var(--accent)}.card b{font:700 .95rem var(--fhead);color:var(--accent);display:block;margin-bottom:.3rem}
+.card small{color:var(--mute)}
+.badge{display:inline-block;font-size:.72rem;padding:.05rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:.4rem;white-space:nowrap;vertical-align:middle}
+.badge.av{border-color:#2e8b57;color:#2e8b57}.badge.pe{border-color:#c77d1a;color:#c77d1a}.badge.em{border-color:var(--mute);color:var(--mute);font-style:italic}
+.work{padding:.25rem 0;border-bottom:1px dotted var(--line)}.work.em a,.work.em span.t{color:var(--mute);font-style:italic}
+.author{margin:1rem 0 1.4rem}.author h2{margin-bottom:.1rem}
+.txt{font-size:calc(var(--rs)*1.28);line-height:1.7}
+.para{display:flex;gap:.7rem;padding:.2rem .4rem;border-radius:6px;cursor:pointer}
+.para:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.para .n{flex:none;width:2.6rem;text-align:right;font-size:.7em;color:var(--accent);padding-top:.55em;opacity:.8}
+.para.sel{outline:2px solid var(--accent)}
+.para[data-h="1"]{background:var(--h1)}.para[data-h="2"]{background:var(--h2)}.para[data-h="3"]{background:var(--h3)}.para[data-h="4"]{background:var(--h4)}
+.para.flash{animation:fl 1.8s}@keyframes fl{from{outline:3px solid var(--accent)}to{outline:3px solid transparent}}
+.para.title{font-family:var(--fhead);font-weight:700;color:var(--accent);font-size:.9em;cursor:default}
+.para.gr,.gr{font-family:var(--fgr)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.cols h3{font:700 .85rem var(--fhead);color:var(--mute);margin:.2rem 0}
+.pn{display:flex;justify-content:space-between;align-items:center;margin:1.2rem 0;gap:.5rem;flex-wrap:wrap}
+.note{padding:1rem;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+.res{padding:.5rem .6rem;border-bottom:1px solid var(--line);cursor:pointer;border-radius:6px}.res:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.res b{color:var(--accent)}mark{background:var(--h1);color:inherit;border-radius:3px;padding:0 1px}
+#bar{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);display:none;align-items:center;gap:.5rem;background:var(--hd);color:var(--yl);border:2px solid var(--yl);border-radius:12px;padding:.5rem .8rem;box-shadow:0 6px 24px #0006;z-index:5}#bar.show{display:flex}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--yl);cursor:pointer;padding:0}
+.sw[data-c="1"]{background:var(--h1)}.sw[data-c="2"]{background:var(--h2)}.sw[data-c="3"]{background:var(--h3)}.sw[data-c="4"]{background:var(--h4)}
+.pill{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:.05rem .55rem;margin:.1rem .15rem .1rem 0;text-decoration:none;font-size:.85rem}.pill:hover{background:var(--accent);color:var(--body)}
+.field{margin:.5rem 0}.field>b{font:700 .78rem var(--fhead);letter-spacing:.04em;color:var(--mute);display:block;text-transform:uppercase}
+.tsub{display:flex;gap:.3rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+svg.g text{font-family:var(--ftext)}svg.g .nd{cursor:pointer}svg.g .nd rect{fill:var(--card);stroke-width:2}svg.g .nd.dim{opacity:.25}svg.g .ed{fill:none;stroke:var(--mute);stroke-width:1.4;opacity:.55}svg.g .ed.dim{opacity:.07}svg.g .ed.in{stroke:#2f6fb5;stroke-width:2.6;opacity:1}svg.g .ed.out{stroke:#c77d1a;stroke-width:2.6;opacity:1}
+svg.g .ed.dash{stroke-dasharray:6 4}svg.g .lbl{font-size:11px;fill:var(--ink)}svg.g .lbg{fill:var(--body);opacity:.9}
+.gwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:75vh}
+table.t{border-collapse:collapse;width:100%;margin:.6rem 0}table.t th,table.t td{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top;text-align:left}table.t th{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.legend span{display:inline-block;margin-right:1rem;font-size:.85rem}.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:.3rem}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav#side{display:none}nav#side.open{display:block;position:fixed;inset:0;z-index:4}main{padding:1rem}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#/">Latin Catholic Theological Online Library</a>
+ <div class="tabs" id="tabs"><a href="#/g/logos" data-t="logos">Logos</a><a href="#/g/juridical" data-t="juridical">Juridical</a><a href="#/g/neoplatonic" data-t="neoplatonic">Neoplatonic</a><a href="#/triad" data-t="triad">Graded Triad</a></div>
+ <form class="search" id="sf"><input id="q" type="search" placeholder="Search the English texts" aria-label="Search"><button class="btn">Go</button></form>
+ <button class="btn" id="menu" style="display:none">Contents</button>
+ <button class="btn" id="orig" style="display:none" title="Show the original-language text beside the English (local copy only)">Original: off</button>
+ <a class="btn" href="#/hl">Highlights</a><a class="btn" href="#/about">About</a>
+ <button class="btn" id="th"></button><span><button class="btn" id="sm">A−</button> <button class="btn" id="lg">A+</button></span>
+</header>
+<div class="wrap"><nav id="side"></nav><main id="main"><div class="page" id="page"></div></main></div>
+<div id="bar"><span id="cnt"></span><button class="sw" data-c="1" aria-label="Gold"></button><button class="sw" data-c="2" aria-label="Green"></button><button class="sw" data-c="3" aria-label="Rose"></button><button class="sw" data-c="4" aria-label="Blue"></button><button class="btn" id="rm">Remove</button><button class="btn" id="cl">Done</button></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GRK=/[\u0370-\u03ff\u1f00-\u1fff]/;
+let CAT,TRIAD,LAT=[],PRIV=null,VOLS={},PV={},sel=new Set(),ORIG=false,HL={};
+try{HL=JSON.parse(localStorage.getItem('lib-hl')||'{}')}catch(e){}
+const saveHL=()=>{try{localStorage.setItem('lib-hl',JSON.stringify(HL))}catch(e){}};
+const jget=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
+const loadVol=async v=>VOLS[v]||(VOLS[v]=await jget(`data/vol/${v}.json`));
+const loadPv=async v=>PV[v]||(PV[v]=await jget(`private/${v}.json`));
+const PAGE=40,G={logos:'Logos Theology',juridical:'Juridical Theology',neoplatonic:'Latin Neoplatonic Theology'};
+const st={available:['av','English available'],pending:['pe','Latin held privately · English pending'],empty:['em','Empty placeholder · to be added']};
+const setTab=t=>document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+const side=h=>{$('#side').innerHTML=h;document.body.dataset.side=h?1:0;$('#menu').style.display=h?'':'none'};
+const show=(h,wide)=>{$('#page').className='page'+(wide?' wide':'');$('#page').innerHTML=h;$('#main').scrollTop=0;bar()};
+const vlink=(v,k,p,i)=>`#/v/${v}${k!=null?'/'+k:''}${p!=null?'/'+p:''}${i!=null?'/p'+i:''}`;
+/* ---------- home / group ---------- */
+function home(){setTab('');side('');
+ let h=`<h1>Latin Catholic Theological Online Library</h1><div class="sub">English translations of the Fathers and the Latin theologians, in three bodies of texts, with a dedicated section for the refined Logos graded triad.</div><div class="cards">`;
+ for(const g of CAT.groups){const n=g.volumes.length,w=g.volumes.reduce((a,v)=>a+CAT.volumes[v].en_words,0);h+=`<a class="card" href="#/g/${g.id}"><b>${esc(g.name)}</b><small>${g.authors.length} authors · ${n} volumes · ${w.toLocaleString()} English words</small><p>${esc(g.blurb.slice(0,170))}…</p></a>`}
+ h+=`<a class="card" href="#/triad"><b>The Refined Logos Graded Triad</b><small>Peri Archōn Diōrthōmenon · 35 propositions · connection maps</small><p>A reconstruction of the perfected Middle Platonic theology of the ante-Nicene Alexandrian tradition, with arrows showing how each proposition builds on the others.</p></a></div>`;
+ h+=`<p class="note">Only the English translations appear on this website. The original Latin and Greek are held privately. Works not yet available are listed as empty placeholders and will be filled as texts are added.</p>`;show(h)}
+function group(gid){const g=CAT.groups.find(x=>x.id===gid);if(!g)return home();setTab(gid);
+ side('<h3>'+esc(g.name)+'</h3>'+g.authors.map(a=>`<a href="#/g/${gid}/a/${encodeURIComponent(a.name)}">${esc(a.name)}</a>`).join(''));
+ const only=location.hash.match(/\/a\/(.+)$/);const au=only?decodeURIComponent(only[1]):null;
+ let h=`<h1>${esc(g.name)}</h1><div class="sub">${esc(g.blurb)}</div>`;
+ if(gid==='logos')h+=`<p><a class="btn dk" href="#/triad">Open the dedicated section: the Refined Logos Graded Triad →</a></p>`;
+ h+=`<h2>Volumes</h2>`+g.volumes.map(v=>{const V=CAT.volumes[v];const b=V.kind==='latin-only'?'<span class="badge pe">English pending</span>':`<span class="badge av">${V.en_words.toLocaleString()} words</span>`;return `<div class="work"><a href="${vlink(v)}">${esc(V.title)}</a>${b}<br><small>${esc(V.desc)}</small></div>`}).join('');
+ h+=`<h2>Authors and works</h2>`;
+ for(const a of g.authors){if(au&&a.name!==au)continue;h+=`<div class="author"><h2>${esc(a.name)}</h2>`+a.works.map(w=>{const [c,l]=st[w.status];const t=w.vol?`<a href="${vlink(w.vol)}">${esc(w.title)}</a>`:`<span class="t">${esc(w.title)}</span>`;return `<div class="work ${c}">${t}<span class="badge ${c}">${l}</span></div>`}).join('')+'</div>'}
+ if(gid==='neoplatonic'&&LAT.length){h+=`<h2>Public-domain Latin editions</h2><p class="note">These Latin texts are public domain editions (Migne’s Patrologia Latina and the Vienna CSEL), shown with their credit. They are machine-read from scans and may contain errors. English translations are in the volumes above.</p>`;
+   const by={};LAT.forEach(r=>(by[r.author]=by[r.author]||[]).push(r));
+   for(const a of Object.keys(by))h+=`<div class="author"><h2>${esc(a)}</h2>`+by[a].map(r=>`<div class="work av"><a href="#/lat/${r.key}">${esc(r.title)}</a><span class="badge av">Latin · ${r.words.toLocaleString()} words</span><br><small>${esc(r.edition)}</small></div>`).join('')+'</div>'}
+ show(h)}
+/* ---------- public-domain Latin reader ---------- */
+const LP={};
+async function latin(key,pg){setTab('neoplatonic');const r=LAT.find(x=>x.key===key);if(!r)return home();show('<p class="note">Loading…</p>');
+ const d=LP[key]||(LP[key]=await jget('data/latin/'+key+'.json'));const N=30,pages=Math.max(1,Math.ceil(d.paras.length/N));pg=Math.min(+pg||0,pages-1);
+ side('<h3>Latin editions</h3><a href="#/g/neoplatonic">← Back to the Neoplatonic group</a>');
+ let h=`<h1>${esc(d.author)}: ${esc(d.title)}</h1><div class="sub">Latin text · ${esc(d.edition)}</div><p class="note">Public-domain edition. Digital text by the Open Greek and Latin project (University of Leipzig), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from ${esc(d.source)}. Machine-corrected scans: errors remain, so check important readings against the printed edition.</p><div class="txt">`;
+ for(let i=pg*N;i<Math.min(d.paras.length,(pg+1)*N);i++){const t=d.paras[i];h+=t.startsWith('## ')?`<div class="para title" style="cursor:default"><span class="n"></span><span>${esc(t.slice(3))}</span></div>`:`<div class="para" style="cursor:default"><span class="n">${i+1}</span><span>${esc(t)}</span></div>`}
+ const nav=`<div class="pn"><span>${pg>0?`<a class="btn dk" href="#/lat/${key}/${pg-1}">← Previous page</a>`:''}</span><small>Page ${pg+1} of ${pages}</small><span>${pg<pages-1?`<a class="btn dk" href="#/lat/${key}/${pg+1}">Next page →</a>`:''}</span></div>`;
+ show(nav+h+'</div>'+nav)}
+/* ---------- volume reader ---------- */
+async function volume(vid,k,pg,pi){const V=CAT.volumes[vid];if(!V)return home();setTab(V.group);
+ show('<p class="note">Loading…</p>');const d=await loadVol(vid);
+ let pr=null;if(PRIV&&PRIV.volumes.includes(vid))pr=await loadPv(vid);
+ const latinOnly=!d.outline.length||!d.en.length;
+ let ents=d.outline; if(latinOnly&&pr)ents=pr.outline.filter(o=>o.k>0||o.s1>o.s0).map(o=>({k:o.k,lvl:1,label:o.label,s0:o.s0,s1:o.s1}));
+ else if(latinOnly)ents=[];
+ k=k==null?0:+k;if(k>=ents.length)k=0;
+ side('<h3>'+esc(V.title)+'</h3>'+(ents.length?ents.map((e,i)=>`<a class="${i===k?'on ':''}${e.lvl===2?'l2':''}" href="${vlink(vid,i)}">${esc(e.label.length>70?e.label.slice(0,68)+'…':e.label)}</a>`).join(''):'<div class="sm">No sections yet</div>'));
+ let h=`<h1>${esc(V.title)}</h1><div class="sub">${esc(V.desc)} · <a href="#/g/${V.group}">${esc(G[V.group])}</a></div>`;
+ if(latinOnly&&!(ORIG&&pr)){h+=`<p class="note"><b>English translation pending.</b> This volume is listed as a placeholder: its text is held privately in the original Latin and no English translation has been added yet.${ents.length?'':''}</p>`;
+   if(d.outline.length)h+='<h2>Contents (titles)</h2>'+d.outline.slice(0,200).map(o=>`<div class="work">${esc(o.label)}</div>`).join('');return show(h)}
+ const e=ents[k],nx=ents[k+1];let en0,en1;
+ if(latinOnly){en0=0;en1=0}else{en0=e.en0;en1=e.en1}
+ const total=en1-en0;let pages=Math.max(1,Math.ceil(total/PAGE));pg=pg==null?0:Math.min(+pg,pages-1);
+ if(pi!=null){const rel=pi-en0;if(rel>=0&&rel<total)pg=Math.floor(rel/PAGE)}
+ h+=`<h2>${esc(e.label)}</h2>`;
+ const para=(i,t,cls='')=>`<div class="para ${cls}${GRK.test(t)?' gr':''}" data-v="${vid}" data-i="${i}" ${HL[vid+'|'+i]?`data-h="${HL[vid+'|'+i]}"`:''}><span class="n">${i+1}</span><span>${esc(t)}</span></div>`;
+ let eh='';for(let i=en0+pg*PAGE;i<Math.min(en1,en0+(pg+1)*PAGE);i++)eh+=para(i,d.en[i]);
+ if(ORIG&&pr){let s0,s1;
+   if(latinOnly){s0=e.s0;s1=e.s1}else{const me=pr.outline.find(o=>o.k===e.k),ne=nx?pr.outline.find(o=>o.k===nx.k):null;s0=me?me.s0:0;s1=ne?ne.s0:pr.src.length;if(s1<=s0)s1=Math.min(pr.src.length,s0+Math.max(1,total))}
+   const len=s1-s0,a=s0+Math.floor(len*pg/pages),b=s0+Math.floor(len*(pg+1)/pages);let oh='';for(let i=a;i<b;i++)oh+=`<div class="para${GRK.test(pr.src[i])?' gr':''}" style="cursor:default"><span class="n">${i+1}</span><span>${esc(pr.src[i])}</span></div>`;
+   h+=latinOnly?`<div class="txt">${oh}</div>`:`<div class="cols txt"><div><h3>English</h3>${eh}</div><div><h3>Original (approximately aligned)</h3>${oh}</div></div>`;
+ }else h+=`<div class="txt">${eh}</div>`;
+ const nav=`<div class="pn"><span>${pg>0?`<a class="btn dk" href="${vlink(vid,k,pg-1)}">← Previous page</a>`:(k>0?`<a class="btn dk" href="${vlink(vid,k-1)}">← Previous section</a>`:'')}</span><small>Page ${pg+1} of ${pages}</small><span>${pg<pages-1?`<a class="btn dk" href="${vlink(vid,k,pg+1)}">Next page →</a>`:(k<ents.length-1?`<a class="btn dk" href="${vlink(vid,k+1)}">Next section →</a>`:'')}</span></div>`;
+ show(nav+h+nav);
+ if(pi!=null){const el=document.querySelector(`.para[data-i="${pi}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}}
+/* ---------- search ---------- */
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const rxs=w=>new RegExp('(?<![\\p{L}])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'u');
+async function search(q,scope){setTab('');side('');if(!q.trim())return home();
+ const terms=norm(q).split(/\s+/).filter(Boolean),rx=terms.map(rxs);let vids=Object.keys(CAT.volumes).filter(v=>CAT.volumes[v].en_paras>0);
+ if(scope&&scope!=='all')vids=vids.filter(v=>scope.startsWith('v:')?v===scope.slice(2):CAT.volumes[v].group===scope);
+ show(`<h1>Search</h1><div class="sub" id="sp">Searching 0 of ${vids.length} volumes…</div><div id="sr"></div>`);
+ let hits=0;const out=[];
+ for(let n=0;n<vids.length;n++){const v=vids[n],d=await loadVol(v);$('#sp')&&($('#sp').textContent=`Searching ${n+1} of ${vids.length} volumes… ${hits} passages found`);
+  for(let i=0;i<d.en.length&&hits<400;i++){const t=d.en[i];if(t.length<30)continue;const nt=norm(t);if(rx.every(r=>r.test(nt))){hits++;
+    let e=0;for(let j=0;j<d.outline.length;j++)if(d.outline[j].en0<=i)e=j;out.push({v,i,e,t})}}
+  if(hits>=400)break}
+ const hi=t=>{let o=esc(t);for(const w of terms){o=o.replace(new RegExp('(?<![\\p{L}])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\p{L}]*)','giu'),'<mark>$1</mark>')}return o};
+ $('#sp').textContent=`${hits}${hits>=400?'+':''} passages for “${q}” in ${vids.length} volume${vids.length==1?'':'s'}`;
+ $('#sr').innerHTML=out.map(r=>{const V=CAT.volumes[r.v],ent=VOLS[r.v].outline[r.e];const pgn=ent?Math.floor((r.i-ent.en0)/PAGE):0;const sn=r.t.length>420?r.t.slice(0,420)+'…':r.t;return `<div class="res" data-go="${vlink(r.v,r.e,pgn,r.i)}"><b>${esc(V.title)}</b> · ${esc(ent?ent.label.slice(0,60):'')}<br>${hi(sn)}</div>`}).join('')||'<p class="note">Nothing found.</p>'}
+/* ---------- highlights ---------- */
+async function hlpage(){setTab('');side('');const ks=Object.keys(HL);const vs=[...new Set(ks.map(k=>k.split('|')[0]))];await Promise.all(vs.map(loadVol));
+ show(`<h1>My highlights</h1><div class="sub">${ks.length} saved in this browser</div>`+(ks.length?ks.map(k=>{const [v,i]=k.split('|');const d=VOLS[v];return `<div class="res para" data-h="${HL[k]}" data-go="${vlink(v,null,null,+i)}"><span><b>${esc(CAT.volumes[v].title)} ¶${+i+1}</b><br>${esc((d.en[+i]||'').slice(0,300))}</span></div>`}).join('')+'<p><button class="btn dk" id="clr">Clear all highlights</button></p>':'<p class="note">Click a paragraph to select it, then choose a colour.</p>'))}
+function about(){setTab('');side('');show(`<h1>About this library</h1><div class="sub">How it is organized, and what is public.</div><div class="txt" style="font-size:calc(var(--rs)*1.05);line-height:1.6">
+<p><b>Three bodies of texts.</b> Logos Theology (the ante-Nicene Greek tradition), Juridical Theology (the Latin mode of rule and authority) and Latin Neoplatonic Theology, plus a dedicated section for the refined Logos graded triad.</p>
+<p><b>English only.</b> The English translations are the work of the library’s owner. The original Latin and Greek texts are not published here. Pacian of Barcelona was translated for this library by Claude (an AI model) from the Latin, in a formal, strictly literal style, and has not been scholar-reviewed. <i>Peri Archōn Diōrthōmenon</i> is the owner’s own work.</p>
+<p><b>Placeholders.</b> Works that are not yet available are listed as empty entries, and works whose English translation is still pending are marked, so they can be filled in later.</p>
+<p><b>Searching and highlighting.</b> Search runs over the English text of the chosen volumes. Click any paragraph to select it and choose a colour; highlights are stored only in your own browser.</p>
+<p><b>Public-domain Latin.</b> For a number of works by Marius Victorinus, Ambrose, Augustine and Boethius the library shows the Latin of public-domain editions (Migne’s Patrologia Latina, 1844–1865, and the Vienna Corpus Scriptorum Ecclesiasticorum Latinorum). The digital texts are by the Open Greek and Latin project at the University of Leipzig and are licensed CC BY-SA 4.0. They are machine-corrected and may contain errors. All other original-language texts are private.</p>\n<p><b>Fonts.</b> Headings: Cinzel Decorative (SIL Open Font License). Text: TeX Gyre Pagella (GUST Font License). Greek: Cardo (SIL Open Font License).</p></div>`)}
+/* ---------- the Graded Triad ---------- */
+const BOOKC={R:'var(--cR)',I:'var(--cI)',II:'var(--cII)',III:'var(--cIII)',IV:'var(--cIV)'};
+let TP={},TCH={},TCOL=[];
+function tprep(){for(const b of TRIAD.books)for(const c of b.chapters){TCH[c.id]={...c,book:b.id};TCOL.push(c.id);for(const p of c.props)TP[p.id]={...p,chap:c.id,book:b.id}}}
+const refs=id=>{const into=TRIAD.edges.filter(e=>e.to===id).map(e=>e.from),outo=TRIAD.edges.filter(e=>e.from===id).map(e=>e.to);return {builds:into,supports:outo}};
+const tlink=(id,txt)=>{const ok=TP[id]||TCH[id];return ok?`<a class="pill" href="#/triad/read/${id}">${txt||id}</a>`:id};
+function linkify(t){return esc(t).replace(/\[[^\]]*\]|\b((?:IV|III|II|I)\.\d(?:\.\d)?|R\.\d)\b/g,(m,r)=>r&&(TP[r]||TCH[r])?`<a href="#/triad/read/${r}">${r}</a>`:m)}
+function triad(tab,id){setTab('triad');tab=tab||'overview';
+ side('<h3>Graded Triad</h3>'+[['overview','Overview'],['read','Read the propositions'],['graph','Proposition graph'],['concept','Concept map'],['tables','Tables']].map(([t,l])=>`<a class="${t===tab?'on':''}" href="#/triad/${t}">${l}</a>`).join('')+(tab==='read'?'<h3>Contents</h3>'+TRIAD.books.map(b=>`<div class="sm"><b>${esc(b.id==='R'?'Prooimion':'Book '+b.id)}</b></div>`+b.chapters.map(c=>`<a href="#/triad/read/${c.id}">${esc(c.id==='R'?'Preface and rationale':c.id+' · '+c.title_en.slice(0,40))}</a>`+c.props.map(p=>`<a class="l2 ${p.id===id?'on':''}" href="#/triad/read/${p.id}">${p.id} ${esc(p.title.slice(0,34))}</a>`).join('')).join('')).join(''):''));
+ const hd=`<h1>${esc(TRIAD.title)}</h1><div class="sub">${esc(TRIAD.title_en)} · ${esc(TRIAD.subtitle)}</div>`;
+ if(tab==='overview')return show(hd+`<div class="txt" style="font-size:calc(var(--rs)*1.1)"><p>This section presents the refined Logos graded-triad treatise: its Preface, four books, 35 numbered propositions, and the connections between them. Every proposition rests on one governing axiom: <i>reality proceeds from the Monas through ranked stages of mediation, each stage subject to the aoristos dyas’s potential influence except the Monas itself</i> (I.4.1).</p></div>
+ <div class="cards"><a class="card" href="#/triad/read"><b>Read</b><small>Propositions with their sources, arguments and cross-references as clickable links</small></a><a class="card" href="#/triad/graph"><b>Proposition graph</b><small>Arrows show which propositions build on which</small></a><a class="card" href="#/triad/concept"><b>Concept map</b><small>The system as one connected picture, from the Monas to apokatastasis</small></a><a class="card" href="#/triad/tables"><b>Tables</b><small>The recapitulation and the comparison with Areios and Nicaea</small></a></div>`+bookTable());
+ if(tab==='read')return triadRead(hd,id);
+ if(tab==='graph')return triadGraph(hd,id);
+ if(tab==='concept')return triadConcept(hd,id);
+ if(tab==='tables')return show(hd+TRIAD.tables.map(t=>`<h2>${esc(t.id)} · ${esc(t.title)}</h2><table class="t"><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${linkify(c)}</td>`).join('')}</tr>`).join('')}</table>`).join(''))}
+function bookTable(){return '<h2>Structure</h2>'+TRIAD.books.map(b=>`<div class="work"><b style="color:${BOOKC[b.id]}">${b.id==='R'?'Prooimion':'Book '+b.id}</b> · ${esc(b.title_en)}<br>${b.chapters.map(c=>c.props.map(p=>tlink(p.id)).join('')).join('')}</div>`).join('')}
+function card(p){const r=refs(p.id);return `<div class="card" style="border-left:5px solid ${BOOKC[p.book]}"><b>${p.id} · ${esc(p.title)}</b>`+p.blocks.map(b=>`<div class="field"><b>${esc(b.label)}</b>${linkify(b.text)}</div>`).join('')+`<div class="field"><b>Builds on</b>${r.builds.length?r.builds.map(x=>tlink(x)).join(''):'<small>Nothing earlier: a starting point</small>'}</div><div class="field"><b>Supports</b>${r.supports.length?r.supports.map(x=>tlink(x)).join(''):'<small>Not cited by another proposition</small>'}</div></div>`}
+function triadRead(hd,id){if(!id){const c=TRIAD.books[0].chapters[0];return show(hd+'<h2>Choose a proposition from the list, or start here</h2>'+TRIAD.books.map(b=>`<h2>${b.id==='R'?'Prooimion':'Book '+b.id} · ${esc(b.title_en)}</h2>`+b.chapters.map(c=>`<div class="work"><b>${esc(c.id==='R'?'Preface and rationale':c.title_gr)}</b><br>${c.props.map(p=>tlink(p.id,p.id+' '+esc(p.title.slice(0,40)))).join('')}</div>`).join('')).join(''))}
+ const p=TP[id];if(p)return show(hd+card(p)+triadStep(id));
+ const c=TCH[id];if(c)return show(hd+`<h2>${esc(c.title_gr)}</h2>`+(c.notes||[]).map(n=>`<p>${linkify(n.text)}</p>`).join('')+c.props.map(card).join(''));triad('read')}
+function triadStep(id){const ids=Object.keys(TP),i=ids.indexOf(id);return `<div class="pn"><span>${i>0?`<a class="btn dk" href="#/triad/read/${ids[i-1]}">← ${ids[i-1]}</a>`:''}</span><span>${i<ids.length-1?`<a class="btn dk" href="#/triad/read/${ids[i+1]}">${ids[i+1]} →</a>`:''}</span></div>`}
+function triadGraph(hd,id){const W=118,H=96,X0=20,Y0=20,pos={};let maxr=0;
+ TCOL.forEach((cid,ci)=>{pos[cid]={x:X0+ci*W+54,y:Y0+28,chap:true};TCH[cid].props.forEach((p,r)=>{pos[p.id]={x:X0+ci*W+54,y:Y0+28+(r+1)*H};maxr=Math.max(maxr,r+1)})});
+ const Wd=X0*2+TCOL.length*W,Ht=Y0*2+(maxr+1)*H+10;
+ const dsp=(a,b)=>{const A=pos[a],B=pos[b];if(!A||!B)return '';const dx=B.x-A.x,dy=B.y-A.y;if(Math.abs(dx)<2)return `M${A.x},${A.y+(dy>0?26:-26)} L${B.x},${B.y-(dy>0?26:-26)}`;const x1=A.x+(dx>0?52:-52),x2=B.x+(dx>0?-52:52),mx=(x1+x2)/2,lift=Math.min(60,Math.abs(dx)/6)+Math.abs(dy)*0.1;return `M${x1},${A.y} C${mx},${A.y-lift} ${mx},${B.y-lift} ${x2},${B.y}`};
+ let s=`<svg class="g" id="gsvg" width="${Wd}" height="${Ht}" viewBox="0 0 ${Wd} ${Ht}"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--mute)"/></marker><marker id="ai" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f6fb5"/></marker><marker id="ao" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c77d1a"/></marker></defs>`;
+ TCOL.forEach((cid,ci)=>{s+=`<rect x="${X0+ci*W}" y="${Y0-6}" width="${W-8}" height="${Ht-Y0*2+8}" rx="8" fill="${BOOKC[TCH[cid].book]}" opacity=".07"/>`});
+ s+=TRIAD.edges.map(e=>`<path class="ed" data-a="${e.from}" data-b="${e.to}" d="${dsp(e.from,e.to)}" marker-end="url(#ar)"/>`).join('');
+ const node=(i,lab,sub,chap)=>{const P=pos[i];return `<g class="nd" data-id="${i}" transform="translate(${P.x-52},${P.y-24})"><rect width="104" height="48" rx="${chap?20:8}" stroke="${BOOKC[(TP[i]||TCH[i]).book]}" ${chap?'stroke-dasharray="4 3"':''}/><text x="52" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="${BOOKC[(TP[i]||TCH[i]).book]}">${lab}</text><text x="52" y="35" text-anchor="middle" font-size="9.5" fill="var(--mute)">${esc(sub)}</text><title>${esc(sub)}</title></g>`};
+ TCOL.forEach(cid=>{s+=node(cid,cid==='R'?'Prooimion':'ch. '+cid,(TCH[cid].title_en||'').slice(0,22),true);TCH[cid].props.forEach(p=>{s+=node(p.id,p.id,p.title.slice(0,22)+(p.title.length>22?'…':''),false)})});
+ s+='</svg>';
+ show(hd+`<p>Each arrow runs from a proposition (or chapter) <b>to</b> a proposition that builds on it. Click any box to highlight what it builds on (blue) and what it supports (orange); the dashed boxes are chapters.</p><div class="legend"><span><i style="border-color:#2f6fb5"></i>builds on</span><span><i style="border-color:#c77d1a"></i>supports</span></div><div class="tsub"><button class="btn dk" id="zi">Zoom in</button><button class="btn dk" id="zo">Zoom out</button></div><div class="gwrap" id="gw">${s}</div><div id="gd"></div>`,true);
+ let z=1;const gs=$('#gsvg');const zoom=f=>{z=Math.max(.4,Math.min(2.2,z*f));gs.setAttribute('width',Wd*z);gs.setAttribute('height',Ht*z)};$('#zi').onclick=()=>zoom(1.2);$('#zo').onclick=()=>zoom(1/1.2);
+ const pick=nid=>{gs.querySelectorAll('.nd').forEach(n=>{const i=n.dataset.id;const rel=nid&&(i===nid||TRIAD.edges.some(e=>(e.from===nid&&e.to===i)||(e.to===nid&&e.from===i)));n.classList.toggle('dim',!!nid&&!rel)});
+  gs.querySelectorAll('.ed').forEach(e=>{e.classList.remove('in','out','dim');e.setAttribute('marker-end','url(#ar)');if(nid){if(e.dataset.b===nid){e.classList.add('in');e.setAttribute('marker-end','url(#ai)')}else if(e.dataset.a===nid){e.classList.add('out');e.setAttribute('marker-end','url(#ao)')}else e.classList.add('dim')}});
+  const nn=nid&&gs.querySelector('.nd[data-id="'+nid+'"]');if(nn){const w=$('#gw'),bb=nn.getBoundingClientRect(),wb=w.getBoundingClientRect();w.scrollLeft+=bb.left-wb.left-wb.width/2+bb.width/2}
+  const p=TP[nid],c=TCH[nid];$('#gd').innerHTML=nid?(p?card(p):`<div class="card"><b>${esc(c.title_gr)}</b>${refs(nid).builds.length?'<div class="field"><b>Builds on</b>'+refs(nid).builds.map(x=>tlink(x)).join('')+'</div>':''}<div class="field"><b>Contains</b>${c.props.map(x=>tlink(x.id)).join('')||'<small>(preface text)</small>'}</div><div class="field"><b>Cited by</b>${refs(nid).supports.map(x=>tlink(x)).join('')||'<small>—</small>'}</div></div>`):''};
+ gs.addEventListener('click',ev=>{const n=ev.target.closest('.nd');pick(n?n.dataset.id:null)});if(id&&pos[id]){pick(id)}}
+function triadConcept(hd,id){const cm=TRIAD.conceptMap,N={};cm.nodes.forEach(n=>N[n.id]=n);const w=176,h=58,V=cm.view||[0,0,1130,610];
+ const clip=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y;const t=Math.min(Math.abs(dx)>0?(w/2+3)/Math.abs(dx):1e9,Math.abs(dy)>0?(h/2+3)/Math.abs(dy):1e9);return {x:a.x+dx*t,y:a.y+dy*t}};
+ let s=`<svg class="g" id="csvg" viewBox="${V.join(' ')}" width="100%"><defs><marker id="cm" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>`;
+ cm.edges.forEach(e=>{const A=N[e.a],B=N[e.b];let d,mx,my;
+  if(e.curve){const c1={x:e.curve[0][0],y:e.curve[0][1]},c2={x:e.curve[1][0],y:e.curve[1][1]};const p1=clip(A,c1),p2=clip(B,c2);d=`M${p1.x},${p1.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${p2.x},${p2.y}`;mx=.125*p1.x+.375*c1.x+.375*c2.x+.125*p2.x;my=.125*p1.y+.375*c1.y+.375*c2.y+.125*p2.y}
+  else{const p1=clip(A,B),p2=clip(B,A);d=`M${p1.x},${p1.y} L${p2.x},${p2.y}`;mx=(p1.x+p2.x)/2;my=(p1.y+p2.y)/2}
+  const lw=e.label.length*5.6+10;s+=`<g class="nd cedge" data-ref="${e.ref}"><path class="ed${e.dashed?' dash':''}" d="${d}" marker-end="url(#cm)" style="stroke:var(--accent);opacity:.85"/><rect class="lbg" x="${mx-lw/2}" y="${my-9}" width="${lw}" height="17" rx="4"/><text class="lbl" x="${mx}" y="${my+4}" text-anchor="middle">${esc(e.label)}</text></g>`});
+ cm.nodes.forEach(n=>{s+=`<g class="nd cnode" data-ref="${n.ref}" transform="translate(${n.x-w/2},${n.y-h/2})"><rect width="${w}" height="${h}" rx="12" stroke="var(--accent)"/><text x="${w/2}" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--accent)">${esc(n.label)}</text><text x="${w/2}" y="42" text-anchor="middle" font-size="10.5" fill="var(--mute)">${esc(n.sub.length>32?n.sub.slice(0,31)+'…':n.sub)}</text><title>${esc(n.sub)} (${n.ref})</title></g>`});
+ s+='</svg>';
+ show(hd+`<p>The whole system as one loop: from the Monas, down through the Logos and the Spirit to the rational creatures; their fall into the world; the incarnation and the contest of free will; and the final return. Read an arrow as “A → B”. Solid arrows are the generative flow; dashed arrows mark the principle of instability, providence’s help, and the Logos’s graded accommodation. Click any box or arrow to see the proposition behind it.</p><div class="gwrap">${s}</div><div id="cd"></div>`,true);
+ $('#csvg').addEventListener('click',ev=>{const g=ev.target.closest('[data-ref]');if(!g)return;const p=TP[g.dataset.ref];$('#cd').innerHTML=p?card(p):''})}
+/* ---------- router ---------- */
+async function route(){const h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);sel.clear();
+ try{
+ if(!h.length)return home();
+ if(h[0]==='g')return group(h[1]);
+ if(h[0]==='v'){let pi=null,pg=h[3];if(h[4]&&h[4][0]==='p')pi=+h[4].slice(1);return volume(h[1],h[2],pg,pi)}
+ if(h[0]==='triad')return triad(h[1],h[2]);
+ if(h[0]==='lat')return latin(h[1],h[2]);
+ if(h[0]==='hl')return hlpage();if(h[0]==='about')return about();
+ if(h[0]==='s')return search(h[1]||'',h[2]);
+ home()}catch(e){show('<p class="note">Something went wrong loading this page: '+esc(e.message)+'</p>')}}
+/* ---------- events ---------- */
+function bar(){$('#bar').classList.toggle('show',sel.size>0);$('#cnt').textContent=sel.size+' selected'}
+document.addEventListener('click',e=>{const t=e.target;
+ const res=t.closest('[data-go]');if(res){location.hash=res.dataset.go;return}
+ const p=t.closest('.para[data-i]');if(p&&!t.closest('a')){const k=p.dataset.v+'|'+p.dataset.i;sel.has(k)?sel.delete(k):sel.add(k);p.classList.toggle('sel');bar();return}
+ const sw=t.closest('.sw');if(sw){sel.forEach(k=>HL[k]=sw.dataset.c);saveHL();sel.clear();route();return}
+ if(t.id==='rm'){sel.forEach(k=>delete HL[k]);saveHL();sel.clear();route()}
+ if(t.id==='cl'){sel.clear();document.querySelectorAll('.para.sel').forEach(x=>x.classList.remove('sel'));bar()}
+ if(t.id==='clr'&&confirm('Remove all highlights?')){HL={};saveHL();route()}
+ if(t.id==='th'){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('lib-theme',n)}catch(e){}t.textContent=n==='dark'?'☀ Day':'☾ Night'}
+ if(t.id==='menu')$('#side').classList.toggle('open');
+ if(t.id==='orig'){ORIG=!ORIG;t.textContent='Original: '+(ORIG?'on':'off');t.classList.toggle('on',ORIG);route()}
+ if(t.id==='sm'||t.id==='lg'){const r=document.documentElement.style,c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rs'))||15;r.setProperty('--rs',Math.min(24,Math.max(11,c+(t.id==='lg'?1.5:-1.5)))+'px')}
+ if(t.closest('#side a'))$('#side').classList.remove('open')});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;const m=location.hash.match(/^#\/v\/([^/]+)/),g=location.hash.match(/^#\/g\/([^/]+)/);const sc=m?'v:'+m[1]:(g?g[1]:'all');location.hash='#/s/'+encodeURIComponent(q)+'/'+sc});
+addEventListener('hashchange',route);
+(async()=>{$('#th').textContent=document.documentElement.dataset.theme==='dark'?'☀ Day':'☾ Night';
+ [CAT,TRIAD,LAT]=await Promise.all([jget('data/catalog.json'),jget('data/triad.json'),jget('data/latin-index.json').catch(()=>[])]);tprep();
+ try{PRIV=await jget('private/index.json');$('#orig').style.display=''}catch(e){PRIV=null}
+ route()})();
+</script>
+</body></html>
